@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-wordmark: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #24181d;
+  }
+
+  .font-wordmark {
+    font-family: var(--font-wordmark);
+    letter-spacing: -0.02em;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes reviews-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.reviews-marquee-track {
+  animation: reviews-marquee 40s linear infinite;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .reviews-marquee-track:has(.review-card:hover) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes hero-headline-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-cta-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-headline-enter {
+  animation: hero-headline-enter 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-cta-enter {
+  animation: hero-cta-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) 700ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-headline-enter,
+  .hero-cta-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

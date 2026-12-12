@@ -1,0 +1,6 @@
+{
+  "name": "the glossy girl",
+  "description": "A boutique lip beauty storefront offering curated lip glosses and lipsticks in soft everyday shades.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
